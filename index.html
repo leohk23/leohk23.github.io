@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My apps</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- Every app on this address shares one browser storage, passcodes included, so no scripts may run here. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icons/portal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/portal-180.png">
+<style>
+:root { color-scheme: light dark; --bg: #fff; --ink: #14213d; }
+@media (prefers-color-scheme: dark) { :root { --bg: #111418; --ink: #f2f4f7; } }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--ink);
+  font: 17px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+main { max-width: 960px; margin: auto; }
+h1 { font-size: 34px; line-height: 1.1; margin: 0 0 20px; }
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+a { display: flex; align-items: center; gap: 16px; height: 100%; min-height: 104px; padding: 20px; border-radius: 16px;
+  color: var(--fg); background: var(--tile); text-decoration: none; }
+a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+img, .icon { width: 56px; height: 56px; flex: none; border-radius: 13px; }
+.icon { display: grid; place-items: center; font-size: 32px; background: #fff; color: #14213d; font-weight: 700; }
+strong { display: block; font-size: 21px; line-height: 1.2; margin-bottom: 4px; }
+.wide { grid-column: 1 / -1; }
+.stock { --tile: #ffd900; --fg: #0d2230; }
+.live { --tile: #1d4ed8; --fg: #fff; }
+.park { --tile: #0f6b4f; --fg: #fff; }
+.folio { --tile: #2b2d33; --fg: #fff; }
+.cash { --tile: #e3e7ee; --fg: #14213d; }
+@media (max-width: 640px) { ul { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+<h1>My apps</h1>
+<ul>
+  <li class="wide"><a class="stock" href="/stocktaker/"><img src="icons/stocktaker.png" alt=""><span><strong>Stocktaker</strong>Where things are kept at home, and when food expires</span></a></li>
+  <li><a class="live" href="/Where-to-live-in-London-v3/"><span class="icon" aria-hidden="true">💂</span><span><strong>Where to live in London?</strong>Compare areas by rent, commute, safety and schools</span></a></li>
+  <li><a class="park" href="/parking-in-london/"><img src="icons/parking.svg" alt=""><span><strong>Where to park in London?</strong>Nearby parking, and whether it’s free for your stay</span></a></li>
+  <li><a class="folio" href="/MyStockPortfolio/"><img src="icons/portfolio.svg" alt=""><span><strong>My Portfolio</strong>Holdings, prices and performance</span></a></li>
+  <li><a class="cash" href="http://localhost:3000/docs/"><span class="icon" aria-hidden="true">£</span><span><strong>Master Cashflow</strong>Laptop only: run npm start first</span></a></li>
+</ul>
+</main>
+</body>
+</html>
